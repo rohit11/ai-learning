@@ -1,0 +1,22 @@
+{
+  "prompt": "What is the capital of India?",
+  "encoding": "o200k_base",
+  "candidates": [
+    {
+      "token": " New",
+      "weight": 72
+    },
+    {
+      "token": " Delhi",
+      "weight": 17
+    },
+    {
+      "token": " Mumbai",
+      "weight": 7
+    },
+    {
+      "token": " a",
+      "weight": 4
+    }
+  ]
+}
