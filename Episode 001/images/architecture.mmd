@@ -1,0 +1,21 @@
+flowchart TD
+  accTitle: From prompt to response
+  accDescr: A chat prompt becomes token IDs and embeddings. The transformer processes context, output scores become probabilities, and the selected token is appended before the loop repeats.
+  step0["User input"]
+  step1["Tokenizer"]
+  step2["Token IDs"]
+  step3["Embeddings"]
+  step4["Transformer"]
+  step5["Output probabilities"]
+  step6["Token selection"]
+  step7["Generated response"]
+  step0 --> step1
+  step1 --> step2
+  step2 --> step3
+  step3 --> step4
+  step4 --> step5
+  step5 --> step6
+  step6 --> step7
+  step4 -. contains .-> attention["Causal self-attention"]
+  step6 -. append selected token .-> step2
+  classDef default fill:#101d34,color:#f8fafc,stroke:#3b82f6;
