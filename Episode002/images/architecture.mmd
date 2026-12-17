@@ -1,0 +1,26 @@
+flowchart TD
+  accTitle: How weights reach inference
+  accDescr: Two parallel pipelines. Historical trip data feeds prediction, loss, and a feedback update in the training lane. The resulting weights feed the inference model, which turns a new trip into an estimated arrival time.
+  subgraph lane0["Training"]
+    direction LR
+    l0s0["Past trips + times"]
+    l0s1["Predict and score"]
+    l0s2["Update weights"]
+    l0s3["Learned weights"]
+    l0s0 --> l0s1
+    l0s1 --> l0s2
+    l0s2 --> l0s3
+  end
+  subgraph lane1["Inference"]
+    direction LR
+    l1s0["New trip"]
+    l1s1["Prepare input"]
+    l1s2["Run model"]
+    l1s3["Predicted ETA"]
+    l1s0 --> l1s1
+    l1s1 --> l1s2
+    l1s2 --> l1s3
+  end
+  l0s2 -. repeat .-> l0s1
+  l0s3 -->|Saved weights| l1s2
+  classDef default fill:#101d34,color:#f8fafc,stroke:#3b82f6;
